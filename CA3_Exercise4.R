@@ -25,3 +25,7 @@ fit <- optim(inits, nll_lm, data=df, hessian=TRUE, control=list(maxit=1000),
              method="L-BFGS-B", lower=c(rep(-.Machine$double.xmax, 4), .Machine$double.xmin), 
              upper=rep(.Machine$double.xmax, 5))
 sqrt(diag(solve(fit$hessian)))[1:4]
+
+fit_lm <- lm(y ~ x1 + x2 + x3, data=df)
+coef(fit_lm)
+summary(fit_lm)$sigma
